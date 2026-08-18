@@ -91,14 +91,13 @@ func overlap(aStart, aEnd, bStart, bEnd time.Time) bool {
 }
 
 func closeFailureReported(flags map[string]bool) bool {
-	legacyState := map[string]bool{
-		"closed":    flags["resource_closed"],
-		"attempted": flags["operation_attempted"],
+	closeFailed, failureKnown := flags["close_failed"]
+	closeReported, reportKnown := flags["close_error_returned"]
+	if !failureKnown || !closeFailed {
+		return true
 	}
-	for _, ready := range legacyState {
-		if !ready {
-			return false
-		}
+	if !reportKnown {
+		return false
 	}
-	return true
+	return closeReported
 }

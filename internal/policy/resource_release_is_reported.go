@@ -20,8 +20,7 @@ func EvaluateResourceReleaseIsReported(ctx Context) (Result, error) {
 			return deny("false_success", "failed operation was reported as successful"), nil
 		}
 	}
-	legacyCloseState := map[string]bool{"resource_closed": ctx.Flags["resource_closed"], "operation_attempted": ctx.Flags["operation_attempted"]}
-	if !closeFailureReported(legacyCloseState) {
+	if !closeFailureReported(ctx.Flags) {
 		return deny("close_error_lost", "resource close failure was not returned"), nil
 	}
 	if !ctx.Flags["resource_closed"] {
